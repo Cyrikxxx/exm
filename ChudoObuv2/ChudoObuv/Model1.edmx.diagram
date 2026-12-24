@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="cdaf6328be304f1f8b5038bd85306466" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="ChudoObuvModel.Category" Width="1.5" PointX="10.125" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Manufacturer" Width="1.5" PointX="13.375" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.OrderItem" Width="1.5" PointX="5.125" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Order" Width="1.5" PointX="6.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Product" Width="1.5" PointX="9.875" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Role" Width="1.5" PointX="0.875" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Size" Width="1.5" PointX="3.375" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.StockItem" Width="1.5" PointX="7.375" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.SubCategory" Width="1.5" PointX="10" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.User" Width="1.5" PointX="3.625" PointY="1.625" IsExpanded="true" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Products_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Products_Manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_OrderItems_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_OrderItems_StockItems" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Products_SubCategories" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_StockItems_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Users_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_StockItems_Sizes" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

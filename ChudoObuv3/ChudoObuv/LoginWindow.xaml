@@ -1,0 +1,23 @@
+﻿<Window x:Class="ChudoObuv.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Чудо Обувь — вход" Width="480" Height="420" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" Icon="/icon.ico" FontFamily="Calibri"
+        Background="{StaticResource MainBackground}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="90"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid Background="{StaticResource AdditionalBackground}">
+            <Image Source="/logo.png" Margin="10"/>
+        </Grid>
+        <StackPanel Grid.Row="1" Width="300" VerticalAlignment="Center">
+            <TextBlock Text="Вход в систему" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+            <TextBlock Text="Логин" FontSize="16"/>
+            <TextBox x:Name="LoginTextBox" Margin="0,4,0,15" ToolTip="Логин из списка пользователей, например asidorova"/>
+            <Button x:Name="LoginButton" Content="Войти" IsDefault="True" Margin="0,0,0,10" Click="LoginButton_Click"/>
+            <Button x:Name="GuestButton" Content="Продолжить как гость" Click="GuestButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,68 @@
+﻿<Window x:Class="ChudoObuv.ProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Чудо Обувь — карточка товара" Width="900" Height="620" MinWidth="750" MinHeight="550"
+        WindowStartupLocation="CenterOwner" Icon="/icon.ico" FontFamily="Calibri"
+        Background="{StaticResource MainBackground}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Background="{StaticResource AdditionalBackground}">
+            <TextBlock Text="Карточка товара" FontSize="24" Margin="15,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="UserNameTextBlock" FontSize="16" Margin="15,0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Image Source="{Binding ImagePath}" Width="280" Height="210" VerticalAlignment="Top"/>
+            <ScrollViewer Grid.Column="1" Margin="20,0,0,0" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock FontWeight="Bold" FontSize="22" TextWrapping="Wrap">
+                        <Run Text="{Binding Manufacturer.Name, Mode=OneWay}"/>
+                        <Run Text=" | "/>
+                        <Run Text="{Binding Name, Mode=OneWay}"/>
+                    </TextBlock>
+                    <TextBlock Text="{Binding Category.Name, StringFormat='Категория: {0}'}" FontSize="16" Margin="0,8,0,0"/>
+                    <TextBlock Text="{Binding DiscountPrice, StringFormat='Цена со скидкой: {0:N2} руб.'}" FontSize="18" FontWeight="Bold" Margin="0,8,0,0"/>
+                    <TextBlock Text="{Binding Composition, StringFormat='Состав: {0}'}" FontSize="16" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                    <TextBlock Text="{Binding Description, StringFormat='Описание: {0}'}" FontSize="16" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                    <TextBlock Text="{Binding SizeRange, StringFormat='Размерный ряд: {0}'}" FontSize="16" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <Border Grid.Row="2" Background="{StaticResource AdditionalBackground}" Padding="15,10">
+            <DockPanel>
+                <Button x:Name="BackButton" Content="Назад" DockPanel.Dock="Left" Click="BackButton_Click"/>
+                <Button x:Name="AddButton" Content="Добавить в заказ" DockPanel.Dock="Right" Click="AddButton_Click"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="Размер:" FontSize="16" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="SizeComboBox" Width="190" FontSize="16" Margin="5,0,15,0"
+                              SelectionChanged="SizeComboBox_SelectionChanged">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock FontSize="16">
+                                    <Run Text="{Binding Size.Name, Mode=OneWay}"/>
+                                    <Run Text=" — в наличии "/>
+                                    <Run Text="{Binding Quantity, Mode=OneWay}"/>
+                                </TextBlock>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="Количество:" FontSize="16" VerticalAlignment="Center"/>
+                    <TextBox x:Name="QuantityTextBox" Text="1" Width="60" FontSize="16" Margin="5,0,10,0" MaxLength="3"
+                             VerticalContentAlignment="Center"
+                             PreviewTextInput="QuantityTextBox_PreviewTextInput" PreviewKeyDown="QuantityTextBox_PreviewKeyDown"/>
+                    <TextBlock x:Name="AvailableTextBlock" FontSize="14" VerticalAlignment="Center"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
